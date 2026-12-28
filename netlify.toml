@@ -5,6 +5,8 @@
 [build.environment]
   NODE_VERSION = "20"
   REACT_APP_ROUTER_BASENAME = "/"
+  NODE_OPTIONS = "--max-old-space-size=4096"
+  GENERATE_SOURCEMAP = "false"
 
 [[redirects]]
   from = "/*"
