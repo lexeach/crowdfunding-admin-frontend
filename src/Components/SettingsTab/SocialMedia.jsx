@@ -32,7 +32,6 @@ const SocialMedia = () => {
     whatsAppChannel: "",
     linkedIn: "",
     facebook: "",
-    whatsAppChannel: "",
     instagram: "",
     youTube: "",
     Twitter: "",
@@ -219,7 +218,7 @@ const SocialMedia = () => {
                         className="text-[#767676] font-extrabold"
                         onClick={() => copy(formData.instagram)}
                       />
-                      <a href={formData.instagram} target="_blank">
+                      <a href={formData.instagram} target="_blank" rel="noreferrer">
                         <FaLink className="text-[#767676]" />
                       </a>
                     </div>
@@ -250,7 +249,7 @@ const SocialMedia = () => {
                         className="text-[#767676] font-extrabold"
                         onClick={() => copy(formData.mobile)}
                       />
-                      <a href={formData.facebook} target="_blank">
+                      <a href={formData.facebook} target="_blank" rel="noreferrer">
                         <FaLink className="text-[#767676]" />
                       </a>
                     </div>
@@ -286,7 +285,7 @@ const SocialMedia = () => {
                         className="text-[#767676] font-extrabold"
                         onClick={() => copy(formData.youTube)}
                       />
-                      <a href={formData.youTube} target="_blank">
+                      <a href={formData.youTube} target="_blank" rel="noreferrer">
                         <FaLink className="text-[#767676]" />
                       </a>
                     </div>
@@ -317,7 +316,7 @@ const SocialMedia = () => {
                         className="text-[#767676] font-extrabold"
                         onClick={() => copy(formData.linkedIn)}
                       />
-                      <a href={formData.youTube} target="_blank">
+                      <a href={formData.youTube} target="_blank" rel="noreferrer">
                         <FaLink className="text-[#767676]" />
                       </a>
                     </div>
@@ -353,7 +352,7 @@ const SocialMedia = () => {
                         className="text-[#767676] font-extrabold"
                         onClick={() => copy(formData.telegramChannel)}
                       />
-                      <a href={formData.telegramChannel} target="_blank">
+                      <a href={formData.telegramChannel} target="_blank" rel="noreferrer">
                         <FaLink className="text-[#767676]" />
                       </a>
                     </div>
@@ -384,7 +383,7 @@ const SocialMedia = () => {
                         className="text-[#767676] font-extrabold"
                         onClick={() => copy(formData.whatsAppChannel)}
                       />
-                      <a href={formData.whatsAppChannel} target="_blank">
+                      <a href={formData.whatsAppChannel} target="_blank" rel="noreferrer">
                         <FaLink className="text-[#767676]" />
                       </a>
                     </div>
@@ -421,7 +420,7 @@ const SocialMedia = () => {
                         className="text-[#767676] font-extrabold"
                         onClick={() => copy(formData.Twitter)}
                       />
-                      <a href={formData.Twitter} target="_blank">
+                      <a href={formData.Twitter} target="_blank" rel="noreferrer">
                         <FaLink className="text-[#767676]" />
                       </a>
                     </div>
@@ -452,7 +451,7 @@ const SocialMedia = () => {
                         className="text-[#767676] font-extrabold"
                         onClick={() => copy(formData.email)}
                       />
-                      <a href={formData.email} target="_blank">
+                      <a href={formData.email} target="_blank" rel="noreferrer">
                         <FaLink className="text-[#767676]" />
                       </a>
                     </div>

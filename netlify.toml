@@ -7,6 +7,7 @@
   REACT_APP_ROUTER_BASENAME = "/"
   NODE_OPTIONS = "--max-old-space-size=4096"
   GENERATE_SOURCEMAP = "false"
+  CI = "false"
 
 [[redirects]]
   from = "/*"
