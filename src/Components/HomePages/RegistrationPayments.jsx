@@ -6,7 +6,14 @@ import { FiRefreshCw, FiEye, FiCheck, FiX, FiSave, FiCreditCard } from "react-ic
 
 const emptyBank = { bank_name: "", account_holder: "", account_number: "", ifsc: "", branch: "" };
 const money = (value) => `₹${Number(value || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-const dateText = (value) => value ? new Date(value).toLocaleString("en-IN") : "—";
+const dateText = (value) => {
+  if (!value) return "—";
+  const numeric = Number(value);
+  const date = Number.isFinite(numeric) && numeric > 1000000000
+    ? new Date(numeric * 1000)
+    : new Date(value);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("en-IN");
+};
 
 export default function RegistrationPayments() {
   const { token, adminDetails } = useSelector((state) => state);
@@ -18,12 +25,15 @@ export default function RegistrationPayments() {
   const [busyId, setBusyId] = useState("");
   const [filter, setFilter] = useState("pending");
   const [comments, setComments] = useState({});
+  const [loadError, setLoadError] = useState("");
 
   const headers = useMemo(() => ({ "x-access-token": token }), [token]);
 
   const loadRequests = useCallback(async () => {
     const response = await ApiCall(headers, "/admin/registration-payment-requests", "GET");
-    setRequests(response?.data?.data || []);
+    if (response?.data?.status === false) throw new Error(response?.data?.message || "Unable to load payment requests.");
+    setRequests(Array.isArray(response?.data?.data) ? response.data.data : []);
+    setLoadError("");
   }, [headers]);
 
   const loadSettings = useCallback(async () => {
@@ -40,7 +50,9 @@ export default function RegistrationPayments() {
     try {
       await Promise.all([loadRequests(), loadSettings()]);
     } catch (error) {
-      toast.error(typeof error === "string" ? error : "Unable to load registration payment data.");
+      const message = typeof error === "string" ? error : error?.message || "Unable to load registration payment data.";
+      setLoadError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -123,9 +135,11 @@ export default function RegistrationPayments() {
         <p className="text-xs text-gray-500 mt-2">Only the selected payment method will be shown to newly registering users. Existing initiated Razorpay payments can still complete after a method switch.</p>
       </form>}
 
+      {loadError && <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">Payment list could not be loaded: {loadError}. Check the backend API and admin access, then select Refresh.</div>}
+
       <section className="bg-white border rounded-xl shadow-sm overflow-hidden">
         <div className="p-4 border-b flex flex-wrap items-center justify-between gap-3">
-          <div><h2 className="font-semibold text-gray-800">Manual Payment Requests</h2><p className="text-xs text-gray-500 mt-1">{pendingCount} pending request(s)</p></div>
+          <div><h2 className="font-semibold text-gray-800">Manual Payment Requests</h2><p className="text-xs text-gray-500 mt-1">{pendingCount} pending request(s) · {requests.length} total request(s)</p></div>
           <select value={filter} onChange={(e) => setFilter(e.target.value)} className="border rounded-lg px-3 py-2 text-sm"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All requests</option></select>
         </div>
         {loading ? <div className="p-10 text-center text-gray-500">Loading requests…</div> : visibleRequests.length === 0 ? <div className="p-10 text-center text-gray-500">No payment requests found.</div> : <div className="overflow-x-auto">
